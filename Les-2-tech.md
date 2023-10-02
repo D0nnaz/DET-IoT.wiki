@@ -38,3 +38,8 @@ Example code importeren <br>
 
 Hij is verbonden :)  <br>
 <img width="232" alt="Scherm­afbeelding 2023-10-02 om 16 46 39" src="https://github.com/D0nnaz/DET-IoT/assets/92280247/2e7e67d4-33f9-4ecb-bb32-0a169c1e32e8">
+
+Hier kan ik de kleuren aanpassen <br>
+<img width="441" alt="Scherm­afbeelding 2023-10-02 om 16 55 17" src="https://github.com/D0nnaz/DET-IoT/assets/92280247/a5656f64-d39b-467c-b47b-d610f3a68b84">
+
+
