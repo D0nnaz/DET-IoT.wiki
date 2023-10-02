@@ -30,4 +30,11 @@ Example code importeren <br>
 <img width="1243" alt="Scherm­afbeelding 2023-10-02 om 16 12 27" src="https://github.com/D0nnaz/DET-IoT/assets/92280247/a17372d1-c40a-4e1d-8e5b-12359f1c143a">
 <img width="1792" alt="Scherm­afbeelding 2023-10-02 om 16 13 59" src="https://github.com/D0nnaz/DET-IoT/assets/92280247/ca879f56-ca75-4554-8aa2-bcdcf506ce28">
 
+* Username en key in de code geplakt.
+* De wifi moest ik even opzoeken, bron: https://learn.adafruit.com/adafruit-io-basics-digital-input/arduino-network-config
+* Ik zag later dat deze al in de config.h stonden, maar dat had ik over het hoofd gezien.
 
+![image](https://github.com/D0nnaz/DET-IoT/assets/92280247/0ec9a870-682b-4b69-85e4-92edaa14d12a)
+
+Hij is verbonden :)  <br>
+<img width="232" alt="Scherm­afbeelding 2023-10-02 om 16 46 39" src="https://github.com/D0nnaz/DET-IoT/assets/92280247/2e7e67d4-33f9-4ecb-bb32-0a169c1e32e8">
