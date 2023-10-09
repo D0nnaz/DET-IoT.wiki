@@ -35,8 +35,10 @@ Bronnen:
 
 
 ### Set up the hardware.
+ | NodeMCU | Grove - Vision AI module | Ledstrip |
+|--------------|--------------|--------------|
+| ![Afbeelding 1](https://github.com/D0nnaz/DET-IoT/assets/92280247/dd37dd53-024f-46b2-8542-9174eaa47e1f) | ![Afbeelding 2](https://github.com/D0nnaz/DET-IoT/assets/92280247/76ccf4bc-f00f-484f-8adb-36e13875b214) | ![Afbeelding 3](https://github.com/D0nnaz/DET-IoT/assets/92280247/33feea9e-ab72-448f-80b4-e5bd5c5aa803) |
 
-
-
+w
 
 
