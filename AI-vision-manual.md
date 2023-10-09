@@ -47,7 +47,7 @@ Connect to the right board and port.
 
 ***
 
-Paste the following code:
+Create a new sketch and paste the following code:
 
 `````#include <FastLED.h>
 #include "Seeed_Arduino_GroveAI.h"
@@ -151,12 +151,16 @@ void loop()
   }
 }
 `````
+***
+Before you continue, please download the ZIP library from https://github.com/Seeed-Studio/Seeed_Arduino_GroveAI. Once the download is finished, open the Arduino IDE and follow these steps:
 
+Go to Sketch > Include Library > Add .ZIP Library.
+Locate the recently downloaded ZIP file and install it in the Arduino IDE.
 ***
 
 Insert the USB-C cable into both the Grove - Vision AI and your computer. Press the boot button twice. If everything is done correctly, you will see Grove AI (see image).
 
-| Afbeelding 1 | Afbeelding 2 |
+| Boot button | Outcome |
 |--------------|--------------|
 | ![image](https://github.com/D0nnaz/DET-IoT/assets/92280247/94e41c91-8f99-44a0-a60b-e813a6ae8e95) | <img width="114" height="114" alt="Scherm­afbeelding 2023-10-09 om 21 31 35" src="https://github.com/D0nnaz/DET-IoT/assets/92280247/3132f831-add4-4792-8f75-4668bfd4accf"> |
 
