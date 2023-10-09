@@ -24,7 +24,7 @@ Bronnen:
 * https://wiki.seeedstudio.com/Grove-Vision-AI-Module/
 
 
-### Step 1 Setup your board
+### Setup your board
 1. Download and install the Arduino IDE if you do not have it installed already.
 2. Go to Preferences > Additional Boards Manager URLs and add the following URL: `http://arduino.esp8266.com/stable/package_esp8266com_index.json`. You can add multiple URLs by separating them with commas.
 3. Click "OK."
@@ -39,13 +39,124 @@ Bronnen:
 |--------------|--------------|--------------|
 | ![Afbeelding 1](https://github.com/D0nnaz/DET-IoT/assets/92280247/dd37dd53-024f-46b2-8542-9174eaa47e1f) _Source image: https://quartzcomponents.com/products/nodemcu-development-board_| ![Afbeelding 2](https://github.com/D0nnaz/DET-IoT/assets/92280247/76ccf4bc-f00f-484f-8adb-36e13875b214) _Source image https://wiki.seeedstudio.com/Grove-Vision-AI-Module/_| ![Afbeelding 3](https://github.com/D0nnaz/DET-IoT/assets/92280247/33feea9e-ab72-448f-80b4-e5bd5c5aa803) _Source image: https://www.circuitgeeks.com/ws2812b-addressable-rgb-led-strip-with-arduino/_|
 
-### Set up file
+### Set up software
 Connect to the right board and port.
 
 <img width="242" alt="Scherm­afbeelding 2023-10-09 om 21 33 32" src="https://github.com/D0nnaz/DET-IoT/assets/92280247/c914dac7-6d4a-47dc-9cf8-c9786cfb9e7b">
 
+
+***
+
 Paste the following code:
 
+`````#include <FastLED.h>
+#include "Seeed_Arduino_GroveAI.h"
+#include <Wire.h>
 
-<img width="114" alt="Scherm­afbeelding 2023-10-09 om 21 31 35" src="https://github.com/D0nnaz/DET-IoT/assets/92280247/3132f831-add4-4792-8f75-4668bfd4accf">
+GroveAI ai(Wire);
+uint8_t state = 0;
+
+// Define LED strip parameters
+#define NUM_LEDS 15
+#define DATA_PIN D5
+#define CLOCK_PIN 13
+
+CRGB leds[NUM_LEDS];
+
+void setup()
+{
+  Wire.begin();
+  Serial.begin(115200);
+
+  // Initialize AI
+if (ai.begin(ALGO_OBJECT_DETECTION, MODEL_EXT_INDEX_1))
+
+  {
+    // FastLED setup
+    FastLED.addLeds<WS2811, DATA_PIN, RGB>(leds, NUM_LEDS);
+    FastLED.show();
+
+    Serial.println("Version: 0x" + String(ai.version(), HEX));
+    Serial.println("ID: 0x" + String(ai.id(), HEX));
+    Serial.println("Algo: " + String(ai.algo()));
+    Serial.println("Model: " + String(ai.model()));
+    Serial.println("Confidence: " + String(ai.confidence()));
+    state = 1;
+  }
+  else
+  {
+    Serial.println("Algo begin failed.");
+  }
+}
+
+void loop()
+{
+  if (state == 1)
+  {
+    uint32_t tick = millis();
+    if (ai.invoke())
+    {
+      while (1)
+      {
+        CMD_STATE_T ret = ai.state();
+        if (ret == CMD_STATE_IDLE)
+        {
+          break;
+        }
+        delay(20);
+      }
+
+      uint8_t len = ai.get_result_len();
+      if (len)
+      {
+        int time1 = millis() - tick;
+        Serial.print("Time consuming: ");
+        Serial.println(time1);
+        Serial.print("Happy plants: ");
+        Serial.println(len);
+        object_detection_t data;
+
+        for (int i = 0; i < len; i++)
+        {
+          Serial.println("result: detected");
+          Serial.print("Detecting and calculating: ");
+          Serial.println(i + 1);
+          ai.get_result(i, (uint8_t *)&data, sizeof(object_detection_t));
+
+          Serial.print("Confidence: ");
+          Serial.print(data.confidence);
+          Serial.println();
+
+          fill_solid(leds, NUM_LEDS, CRGB::Green);
+          FastLED.show();
+        }
+      }
+      else
+      {
+        Serial.println("No identification");
+
+        fill_solid(leds, NUM_LEDS, CRGB::Red);
+        FastLED.show();
+      }
+    }
+    else
+    {
+      delay(1000);
+      Serial.println("Invoke Failed.");
+    }
+  }
+  else
+  {
+    state == 0;
+  }
+}
+`````
+
+***
+
+Insert the USB-C cable into both the Grove - Vision AI and your computer. Press the boot button twice. If everything is done correctly, you will see Grove AI (see image).
+
+| Afbeelding 1 | Afbeelding 2 |
+|--------------|--------------|
+| ![image](https://github.com/D0nnaz/DET-IoT/assets/92280247/94e41c91-8f99-44a0-a60b-e813a6ae8e95) | <img width="114" height="114" alt="Scherm­afbeelding 2023-10-09 om 21 31 35" src="https://github.com/D0nnaz/DET-IoT/assets/92280247/3132f831-add4-4792-8f75-4668bfd4accf"> |
 
