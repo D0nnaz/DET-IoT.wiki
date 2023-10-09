@@ -171,4 +171,16 @@ Download the following file:
 
 Upload the .uf2 file to the AI Grove. If done correctly, the Grove AI will disappear within a few seconds.
 
-Upload the code to your arduino. Open the serial monitor and set baud rate as 115200 and the result of plants detection should be showed continuously. 
+Upload the code to your arduino. Open the serial monitor and set baud rate as 115200 and the result of plants detection should be showed continuously. To see the result, go to this site: https://vision-ai-demo.seeed.cn/. 
+
+### ERROR
+
+Error:
+If the GroveAI doesn't appear when connecting the USB-C cable initially, try pressing the boot button again twice. If that doesn't resolve the issue, reinsert the cable.
+
+If the camera doesn't display an image, attempt the following steps:
+1. Check the hardware connections.
+1. Press the boot button four times.
+1. Reinsert the cable.
+1. Re-upload the code.
+1. As a last resort, consider restarting your computer.
