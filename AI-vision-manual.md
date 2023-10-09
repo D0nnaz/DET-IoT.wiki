@@ -39,5 +39,13 @@ Bronnen:
 |--------------|--------------|--------------|
 | ![Afbeelding 1](https://github.com/D0nnaz/DET-IoT/assets/92280247/dd37dd53-024f-46b2-8542-9174eaa47e1f) _Source image: https://quartzcomponents.com/products/nodemcu-development-board_| ![Afbeelding 2](https://github.com/D0nnaz/DET-IoT/assets/92280247/76ccf4bc-f00f-484f-8adb-36e13875b214) _Source image https://wiki.seeedstudio.com/Grove-Vision-AI-Module/_| ![Afbeelding 3](https://github.com/D0nnaz/DET-IoT/assets/92280247/33feea9e-ab72-448f-80b4-e5bd5c5aa803) _Source image: https://www.circuitgeeks.com/ws2812b-addressable-rgb-led-strip-with-arduino/_|
 
+### Set up file
+Connect to the right board and port.
 
+<img width="242" alt="Scherm­afbeelding 2023-10-09 om 21 33 32" src="https://github.com/D0nnaz/DET-IoT/assets/92280247/c914dac7-6d4a-47dc-9cf8-c9786cfb9e7b">
+
+Paste the following code:
+
+
+<img width="114" alt="Scherm­afbeelding 2023-10-09 om 21 31 35" src="https://github.com/D0nnaz/DET-IoT/assets/92280247/3132f831-add4-4792-8f75-4668bfd4accf">
 
