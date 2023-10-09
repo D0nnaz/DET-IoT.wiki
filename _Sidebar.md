@@ -1,2 +1,3 @@
-## Les 2
+## Inhoud
 * [Tech](https://github.com/D0nnaz/DET-IoT/wiki/Les-2-tech)
+* 
