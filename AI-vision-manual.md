@@ -160,3 +160,11 @@ Insert the USB-C cable into both the Grove - Vision AI and your computer. Press 
 |--------------|--------------|
 | ![image](https://github.com/D0nnaz/DET-IoT/assets/92280247/94e41c91-8f99-44a0-a60b-e813a6ae8e95) | <img width="114" height="114" alt="Scherm­afbeelding 2023-10-09 om 21 31 35" src="https://github.com/D0nnaz/DET-IoT/assets/92280247/3132f831-add4-4792-8f75-4668bfd4accf"> |
 
+
+Download the following file:
+
+![image](https://github.com/D0nnaz/DET-IoT/assets/92280247/1a4e01fc-0e43-4c16-969a-e4b18d837e73)
+
+Upload the .uf2 file to the AI Grove. If done correctly, the Grove AI will disappear within a few seconds.
+
+Upload the code to your arduino. Open the serial monitor and set baud rate as 115200 and the result of plants detection should be showed continuously. 
