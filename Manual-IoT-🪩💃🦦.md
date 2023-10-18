@@ -10,3 +10,11 @@
 <img width="1249" alt="Scherm­afbeelding 2023-10-14 om 15 15 55" src="https://github.com/D0nnaz/DET-IoT/assets/92280247/7a19b73f-1b4f-4e97-ad81-ba31c2ee40ff">
 
 <img width="1555" alt="Scherm­afbeelding 2023-10-14 om 16 21 05" src="https://github.com/D0nnaz/DET-IoT/assets/92280247/cc83fe42-a46f-4e2d-a5fc-22e731717006">
+
+
+
+https://github.com/D0nnaz/DET-IoT/assets/92280247/662d5648-7329-4dcb-ad11-5d4565a55ec2
+
+
+
+
