@@ -7,7 +7,9 @@ In this manual, we will guide you through the process of setting up your Arduino
 
 * Grove - Vision AI Module. https://www.seeedstudio.com/Grove-Vision-AI-Module-p-5457.html
 
-* Ledstrip
+* Capacitive Soil Moisture Sensor https://www.tinytronics.nl/shop/en/sensors/liquid/capacitive-soil-moisture-sensor-module-with-cable
+
+* Ledstrip 
 
 * USB C - USB C cable
 
@@ -17,7 +19,9 @@ In this manual, we will guide you through the process of setting up your Arduino
 **Accounts**
 * Roboflow account (optional)
 
-* Google Account?
+* Google Account/ Google drive account 
+
+* OpenWeather account 
 
 
 Bronnen:
@@ -34,10 +38,15 @@ Bronnen:
 7. Once the installation is complete, click "OK."
 
 
+
 ### Set up the hardware.
- | NodeMCU | Grove - Vision AI module | Ledstrip |
-|--------------|--------------|--------------|
-| ![Afbeelding 1](https://github.com/D0nnaz/DET-IoT/assets/92280247/dd37dd53-024f-46b2-8542-9174eaa47e1f) _Source image: https://quartzcomponents.com/products/nodemcu-development-board_| ![Afbeelding 2](https://github.com/D0nnaz/DET-IoT/assets/92280247/76ccf4bc-f00f-484f-8adb-36e13875b214) _Source image https://wiki.seeedstudio.com/Grove-Vision-AI-Module/_| ![Afbeelding 3](https://github.com/D0nnaz/DET-IoT/assets/92280247/33feea9e-ab72-448f-80b4-e5bd5c5aa803) _Source image: https://www.circuitgeeks.com/ws2812b-addressable-rgb-led-strip-with-arduino/_|
+
+| NodeMCU | Grove - Vision AI module | Ledstrip | Moisture Sensor |
+|--------------|--------------|--------------|--------------|
+| ![NodeMCU](https://github.com/D0nnaz/DET-IoT/assets/92280247/8ec811e7-76d1-4658-a11b-281f331331c7) [Source image](https://quartzcomponents.com/products/nodemcu-development-board) | ![Grove - Vision AI module](https://github.com/D0nnaz/DET-IoT/assets/92280247/76ccf4bc-f00f-484f-8adb-36e13875b214) [Source image](https://wiki.seeedstudio.com/Grove-Vision-AI-Module/) | ![Ledstrip](https://github.com/D0nnaz/DET-IoT/assets/92280247/33feea9e-ab72-448f-80b4-e5bd5c5aa803) [Source image](https://www.circuitgeeks.com/ws2812b-addressable-rgb-led-strip-with-arduino/) | <img src="https://github.com/D0nnaz/DET-IoT/assets/92280247/c71c666c-25f2-4456-96b2-4c5db7321210" width="5000" alt="Moisture Sensor" /> [Source](https://arduino-projekte.info/produkt/kapazitiver-hygrometer-bodenfeuchtesensor-v2-0-moisture-sensor/)
+
+
+
 
 ### Set up software
 Connect to the right board and port.
