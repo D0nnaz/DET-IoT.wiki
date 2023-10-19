@@ -2,6 +2,25 @@ In this manual, we will walk you through the setup of your Arduino and accompany
 
 ***
 
+### Table of Contents
+### Table of Contents
+
+1. [Introduction](#introduction)
+2. [Requirements](#requirements)
+3. [Drivers](#drivers)
+4. [Setup your board](#setup-your-board)
+5. [Set up the hardware](#set-up-the-hardware)
+6. [Skip to the results](#skip-to-the-results)
+7. [Weather API](#weather-api)
+8. [Grove - Vision AI](#grove-vision-ai)
+9. [Capacitive Soil Moisture Sensor](#capacitive-soil-moisture-sensor)
+11. [Combining the Codes](#combining-the-codes)
+12. [Result](#result)
+
+
+
+***
+
 
 ### Requirements
 **Hardware**
@@ -91,7 +110,7 @@ In this manual, we will walk you through the setup of your Arduino and accompany
 
 
 ### Skip to the results
-In the next sections, you can join me as I walk you through my process. But if you're just looking for the completed code and want to copy and paste it, feel free to skip ahead to [The Results](#the-results).
+In the next sections, you can join me as I walk you through my process. But if you're just looking for the completed code and want to copy and paste it, feel free to skip ahead to [Full Code](#combining-the-codes)).
 
 ***
 
@@ -524,10 +543,6 @@ $${\color{red}ERROR!}$$
 
 If your output in the serial monitor looks like this change the baud rate to 115200.
 ***
-### The results
-
-https://github.com/D0nnaz/DET-IoT/assets/92280247/662d5648-7329-4dcb-ad11-5d4565a55ec2
-
 
 ### Combining the codes
 For the last time, create a new sketch and paste the following code:
@@ -805,7 +820,7 @@ Serial monitor should look something like this <br>
 
 ***
 
-### Results
+### Result
 
 https://github.com/D0nnaz/DET-IoT/assets/92280247/19ae5d1b-6746-44a1-bd7c-00293b74797e
 
@@ -814,4 +829,7 @@ https://github.com/D0nnaz/DET-IoT/assets/92280247/19ae5d1b-6746-44a1-bd7c-00293b
 ### Sources:
 * https://wiki.seeedstudio.com/Grove-Vision-AI-Module/
 * https://randomnerdtutorials.com/esp8266-nodemcu-http-get-open-weather-map-thingspeak-arduino/
+* https://docs.google.com/document/d/11RJf44mJMNgHd__wXg902liQfIFX2FspuLsXG_ZmpMQ/edit
+* https://docs.google.com/document/d/1VLVhwIiPBkJHAkmd1BA77yfsYW7vlDimgMjPT_4U68I/edit
+
 
