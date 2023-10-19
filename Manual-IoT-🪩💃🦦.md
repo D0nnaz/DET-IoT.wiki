@@ -278,8 +278,222 @@ If your output in the serial monitor looks like this, you need to check two thin
 ***
 
 ### Grove - Vision AI
-**Option 1**
-1. Download the model-1.uf2 from my github
+Create a new sketch and paste the following code:
+
+`````
+#include "Seeed_Arduino_GroveAI.h"
+#include <Wire.h>
+
+GroveAI ai(Wire);
+uint8_t state = 0;
+
+void setup() {
+  Wire.begin();
+  Serial.begin(115200);
+
+  Serial.println("Begin");
+
+  if (ai.begin(ALGO_OBJECT_DETECTION, (MODEL_INDEX_T)0x01)) {
+    Serial.print("Version: ");
+    Serial.println(ai.version());
+    Serial.print("ID: ");
+    Serial.println(ai.id());
+    Serial.print("Algo: ");
+    Serial.println(ai.algo());
+    Serial.print("Model: ");
+    Serial.println(ai.model());
+    Serial.print("Confidence: ");
+    Serial.println(ai.confidence());
+    state = 1;
+  } else {
+    Serial.println("Algo begin failed.");
+  }
+}
+
+bool isPlantHealthy(String detectedObject) {
+  String healthyLabels[] = {
+    "Tomato leaf",
+    "Apple leaf",
+    "Blueberry leaf",
+    "Cherry leaf",
+    "Grape leaf",
+    "Peach leaf",
+    "Potato leaf",
+    "Raspberry leaf",
+    "Soyabean leaf",
+    "Soybean leaf",
+    "Squash Powdery mildew leaf",
+    "Strawberry leaf"
+  };
+
+  for (int i = 0; i < sizeof(healthyLabels) / sizeof(healthyLabels[0]); i++) {
+    if (detectedObject == healthyLabels[i]) {
+      return true;
+    }
+  }
+
+  return false;
+}
+
+String getObjectLabel(uint8_t target) {
+  switch (target) {
+    case 0:
+      return "Tomato leaf";
+    case 1:
+      return "Apple leaf";
+    case 2:
+      return "Blueberry leaf";
+    case 3:
+      return "Cherry leaf";
+    case 4:
+      return "Grape leaf";
+    case 5:
+      return "Peach leaf";
+    case 6:
+      return "Potato leaf";
+    case 7:
+      return "Raspberry leaf";
+    case 8:
+      return "Soyabean leaf";
+    case 9:
+      return "Soybean leaf";
+    case 10:
+      return "Squash Powdery mildew leaf";
+    case 11:
+      return "Strawberry leaf";
+    default:
+      return "Onbekend object";
+  }
+}
+
+void loop() {
+  if (state == 1) {
+    uint32_t tick = millis();
+    if (ai.invoke()) {
+      while (1) {
+        CMD_STATE_T ret = ai.state();
+        if (ret == CMD_STATE_IDLE) {
+          break;
+        }
+        delay(20);
+      }
+
+      uint8_t len = ai.get_result_len();
+      if (len) {
+        int time1 = millis() - tick;
+        Serial.print("Time consuming: ");
+        Serial.println(time1);
+        Serial.print("Number of people: ");
+        Serial.println(len);
+        object_detection_t data; 
+
+        for (int i = 0; i < len; i++) {
+          Serial.println("result: detected");
+          Serial.print("Detecting and calculating: ");
+          Serial.println(i + 1);
+          ai.get_result(i, (uint8_t*)&data, sizeof(object_detection_t)); 
+
+          Serial.print("confidence:");
+          Serial.print(data.confidence);
+          Serial.println();
+
+          String detectedObject = getObjectLabel(data.target);
+
+          if (isPlantHealthy(detectedObject)) {
+            Serial.println("De plant is gezond.");
+          } else {
+            Serial.println("De plant is niet gezond.");
+          }
+        }
+      } else {
+        Serial.println("No identification");
+      }
+    } else {
+      delay(1000);
+      Serial.println("Invoke Failed.");
+    }
+  } else {
+    state = 0;
+  }
+}
+`````
+**IMPORTANT NOTE!!! IF YOU USE A DIFFERENT MODEL THAN MINE YOU WILL NEED TO CHANGE THE LABELS!**
+
+
+1. Before you continue, please download the ZIP library from https://github.com/Seeed-Studio/Seeed_Arduino_GroveAI. Once the download is finished, open the Arduino IDE and follow these steps:
+
+1. Go to Sketch > Include Library > Add .ZIP Library.
+Locate the recently downloaded ZIP file and install it in the Arduino IDE.
+
+1. Insert the USB-C cable into both the Grove - Vision AI and your computer. Press the boot button twice. If everything is done correctly, you will see Grove AI (see image).
+
+| Boot button | Outcome |
+|--------------|--------------|
+| ![image](https://github.com/D0nnaz/DET-IoT/assets/92280247/94e41c91-8f99-44a0-a60b-e813a6ae8e95) | <img width="900" alt="Scherm­afbeelding 2023-10-09 om 21 31 35" src="https://github.com/D0nnaz/DET-IoT/assets/92280247/3132f831-add4-4792-8f75-4668bfd4accf"> |
+
+**OPTION 1**
+Download the following file:
+
+![image](https://github.com/D0nnaz/DET-IoT/assets/92280247/1a4e01fc-0e43-4c16-969a-e4b18d837e73)
+
+1. Drag and drop the model into the AI vision, and once the upload is successful, it will automatically disappear.
+
+1. Upload the .uf2 file to the AI Grove. If done correctly, the Grove AI will disappear within a few seconds.
+
+1. Upload the code to your arduino. Open the serial monitor and set baud rate as 115200 and the result of plants detection should be showed continuously. To see the result, go to this site: https://vision-ai-demo.seeed.cn/. 
+
+
+Your serial monitor should look something like this: <br>
+<img width="374" alt="Scherm­afbeelding 2023-10-19 om 03 43 13" src="https://github.com/D0nnaz/DET-IoT/assets/92280247/ec406fed-2531-4528-a365-27d0114c4b93">
+
+
+**OPTION 2**
+1. Alternatively you can upload you own AI model. 
+2. First, visit this link: https://public.roboflow.com/object-detection/plantdoc/2/download/yolov5pytorch (or another datatset of your choice).
+3. Next, click "Create Account" to set up your Roboflow account.
+4. Click "Download," choose "YOLO v5 PyTorch" as the format, and hit "show download code." Now, click "Continue" to get a code snippet. Keep this window open in the background; we'll need it for Google Colab.
+
+<img width="792" alt="Scherm­afbeelding 2023-10-19 om 03 27 50" src="https://github.com/D0nnaz/DET-IoT/assets/92280247/23a9852b-8055-48fe-b29c-a098e5a3fc66">
+
+
+5. Now, let's dive into some training action with YOLOv5 on Google Colab.
+6. Open this link and follow the steps https://colab.research.google.com/gist/lakshanthad/b47a1d1a9b4fac43449948524de7d374/yolov5-training-for-sensecap-a1101.ipynb
+7. Drag and drop the model you just exported into the AI vision, and once the upload is successful, it will automatically disappear.
+8. Upload the .uf2 file to the AI Grove. If done correctly, the Grove AI will disappear within a few seconds.
+9. Upload the code to your arduino. Open the serial monitor and set baud rate as 115200 and the result of plants detection should be showed continuously. To see the camera result, go to this site: https://vision-ai-demo.seeed.cn/. 
+
+Your serial monitor should look something like this: <br>
+<img width="374" alt="Scherm­afbeelding 2023-10-19 om 03 43 13" src="https://github.com/D0nnaz/DET-IoT/assets/92280247/ec406fed-2531-4528-a365-27d0114c4b93">
+
+<img width="1792" alt="Scherm­afbeelding 2023-10-19 om 03 32 15" src="https://github.com/D0nnaz/DET-IoT/assets/92280247/9ae1a38c-cb27-4566-9630-784ba9bdadb8">
+
+***
+
+$${\color{red}ERROR!}$$
+
+If the GroveAI doesn't appear when connecting the USB-C cable initially, try pressing the boot button again twice. If that doesn't resolve the issue, reinsert the cable. The same steps apply if the camera doesn't show up in the browser.
+
+If the camera doesn't display an image, attempt the following steps:
+1. Check the hardware connections.
+1. Press the boot button four times.
+1. Reinsert the cable.
+1. Re-upload the code.
+1. As a last resort, consider restarting your computer.
+
+<img width="800" alt="Scherm­afbeelding 2023-10-19 om 03 35 26" src="https://github.com/D0nnaz/DET-IoT/assets/92280247/9e135d34-9487-44d5-821c-41bed05d51a2">
+
+
+Something I've noticed is a lot of datasets don't have valid in there split. Ypu do need one, one easy way to fix this is to just simply duplicate the train or test folder en rename it. `cp -r /content/datasets/PlantDoc-1/test /content/datasets/PlantDoc-1/valid`
+
+<img width="636" alt="Scherm­afbeelding 2023-10-19 om 02 44 27" src="https://github.com/D0nnaz/DET-IoT/assets/92280247/35560b3a-9117-40dd-adc1-a4efb2cebdc1">
+
+If your output in the serial monitor looks like this, you need to check two things:
+1. Verify your Wi-Fi credentials and ensure you are connected to the correct network.
+1. Change the baud rate to 115200.
+
+***
+### Capacitive Soil Moisture Sensor
+
 
 ### The results
 
@@ -289,3 +503,4 @@ https://github.com/D0nnaz/DET-IoT/assets/92280247/662d5648-7329-4dcb-ad11-5d4565
 ### Sources:
 * https://wiki.seeedstudio.com/Grove-Vision-AI-Module/
 * https://randomnerdtutorials.com/esp8266-nodemcu-http-get-open-weather-map-thingspeak-arduino/
+
