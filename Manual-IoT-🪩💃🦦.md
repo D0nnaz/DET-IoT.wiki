@@ -799,8 +799,17 @@ void setLEDColor(int red, int green, int blue) {
 }
 ````
 
-De output moet er ongeveer zo uit zien: <br>
+Serial monitor should look something like this <br>
 
+<img width="512" alt="Scherm­afbeelding 2023-10-19 om 04 32 08" src="https://github.com/D0nnaz/DET-IoT/assets/92280247/fdade97a-3891-48f5-ba2a-38a37f735374">
+
+***
+
+### Results
+
+https://github.com/D0nnaz/DET-IoT/assets/92280247/19ae5d1b-6746-44a1-bd7c-00293b74797e
+
+***
 
 ### Sources:
 * https://wiki.seeedstudio.com/Grove-Vision-AI-Module/
