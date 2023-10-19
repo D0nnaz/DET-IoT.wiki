@@ -3,7 +3,6 @@ In this manual, we will walk you through the setup of your Arduino and accompany
 ***
 
 ### Table of Contents
-### Table of Contents
 
 1. [Introduction](#introduction)
 2. [Requirements](#requirements)
@@ -16,7 +15,7 @@ In this manual, we will walk you through the setup of your Arduino and accompany
 9. [Capacitive Soil Moisture Sensor](#capacitive-soil-moisture-sensor)
 11. [Combining the Codes](#combining-the-codes)
 12. [Result](#result)
-
+13. [Sources](#sources)
 
 
 ***
@@ -296,7 +295,7 @@ If your output in the serial monitor looks like this, you need to check two thin
 
 ***
 
-### Grove - Vision AI
+### Grove Vision AI
 Create a new sketch and paste the following code:
 
 `````
